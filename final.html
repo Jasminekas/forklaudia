@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal English · Klaudia's Compendium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1f4b;
+  --navy-light: #1a2f6a;
+  --gold: #c8982a;
+  --gold-light: #e8b84b;
+  --cream: #faf8f3;
+  --cream-dark: #f2ede2;
+  --text: #1a1a2e;
+  --text-muted: #6b6b7d;
+  --white: #ffffff;
+  --success: #2d6a4f;
+  --success-bg: #d8f3dc;
+  --error: #9b1d1d;
+  --error-bg: #fde8e8;
+  --border: rgba(15,31,75,0.12);
+  --radius: 12px;
+  --radius-sm: 7px;
+  --shadow: 0 4px 24px rgba(15,31,75,0.08);
+  --shadow-lg: 0 12px 48px rgba(15,31,75,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  padding: 72px 24px 64px;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,152,42,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,152,42,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.1s;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 58px);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+.hero h1 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.3s;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.4s;
+}
+.stat {
+  text-align: center;
+}
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--gold-light);
+  display: block;
+}
+.stat-l {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+.hero-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 40px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.15s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── NAV TABS ── */
+.nav-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(15,31,75,0.06);
+}
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 18px 24px;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.nav-btn .icon { margin-right: 6px; font-size: 14px; }
+.nav-btn:hover { color: var(--navy); }
+.nav-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+
+/* ── MAIN CONTENT ── */
+.main { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SEARCH ── */
+.search-wrap {
+  position: relative;
+  margin-bottom: 28px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.35;
+}
+.search-input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(15,31,75,0.08);
+}
+.search-input::placeholder { color: var(--text-muted); }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── CARD GRID ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.word-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.word-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--cat-color, var(--gold));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.word-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: rgba(15,31,75,0.22); }
+.word-card:hover::before { opacity: 1; }
+.word-card.flipped { border-color: var(--gold); background: #fffcf4; }
+.word-card.flipped::before { opacity: 1; }
+
+.card-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cat-color, var(--gold));
+  margin-bottom: 8px;
+  display: block;
+}
+.card-en {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.card-pl {
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 500;
+  display: none;
+  margin-top: 8px;
+}
+.card-ctx {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 8px;
+  line-height: 1.5;
+  display: none;
+  padding-top: 8px;
+  border-top: 1px solid var(--cream-dark);
+}
+.card-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-hint svg { opacity: 0.4; }
+.word-card.flipped .card-pl,
+.word-card.flipped .card-ctx { display: block; }
+.word-card.flipped .card-hint { display: none; }
+
+/* ── EXERCISES ── */
+.ex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.ex-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--navy);
+}
+.ex-score-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.btn-reset {
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-reset:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+/* ── FILL QUESTIONS ── */
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+.q-card.q-correct { border-color: #2d6a4f; }
+.q-card.q-wrong   { border-color: #9b2424; }
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.q-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px solid var(--navy);
+  text-align: center;
+  color: var(--navy);
+  font-weight: 500;
+  padding: 0 6px;
+}
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s;
+}
+.opt-btn:hover:not([disabled]) { border-color: var(--navy); background: var(--white); color: var(--navy); }
+.opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.opt-btn.wrong   { background: var(--error-bg);   border-color: var(--error);   color: var(--error); }
+.opt-btn[disabled] { cursor: default; }
+.feedback {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.feedback.ok  { background: var(--success-bg); color: var(--success); }
+.feedback.err { background: var(--error-bg);   color: var(--error); }
+
+/* ── MATCH ── */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-col-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+.match-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.12s;
+  box-shadow: 0 2px 8px rgba(15,31,75,0.04);
+  line-height: 1.4;
+}
+.match-item:hover:not(.matched):not(.selected) { border-color: var(--navy); background: var(--cream); }
+.match-item.selected { border-color: var(--navy); background: #e8edf8; color: var(--navy); font-weight: 500; }
+.match-item.matched  { border-color: var(--success); background: var(--success-bg); color: var(--success); cursor: default; }
+.match-item.wrong-m  { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+
+/* ── GRAMMAR ── */
+.grammar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 24px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.grammar-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--gold);
+  line-height: 1;
+  min-width: 32px;
+  margin-top: 2px;
+}
+.grammar-rule {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.grammar-ex {
+  font-size: 13.5px;
+  color: var(--text);
+  font-style: italic;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.grammar-ex strong { color: var(--navy); font-style: normal; font-weight: 500; }
+.grammar-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: 8px 12px;
+  background: var(--cream-dark);
+  border-radius: var(--radius-sm);
+}
+
+/* ── EMPTY STATE ── */
+.empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--text-muted);
+}
+.empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; }
+.empty p { font-size: 14px; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+footer span { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero { padding: 48px 16px 40px; }
+  .hero-stats { gap: 20px; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .match-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">8-Hour Intensive Course</p>
+  <div class="hero-divider"></div>
+  <h1>Legal English<br><em>for Klaudia</em></h1>
+  <p class="hero-sub">Słownik · Ćwiczenia · Gramatyka</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">86</span><span class="stat-l">słówek</span></div>
+    <div class="stat"><span class="stat-n">9</span><span class="stat-l">kategorii</span></div>
+    <div class="stat"><span class="stat-n">3</span><span class="stat-l">ćwiczenia</span></div>
+    <div class="stat"><span class="stat-n">6</span><span class="stat-l">zasad gramatyki</span></div>
+  </div>
+</div>
+
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="switchPanel('dict')"><span class="icon">📖</span>Słownik</button>
+    <button class="nav-btn" onclick="switchPanel('fill')"><span class="icon">✏️</span>Uzupełnij luki</button>
+    <button class="nav-btn" onclick="switchPanel('match')"><span class="icon">🔗</span>Dopasuj pary</button>
+    <button class="nav-btn" onclick="switchPanel('grammar')"><span class="icon">📐</span>Gramatyka</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- DICT -->
+  <div class="panel active" id="panel-dict">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" type="text" placeholder="Szukaj po angielsku lub polsku..." oninput="filterCards(this.value)" />
+    </div>
+    <div id="dict-container"></div>
+  </div>
+
+  <!-- FILL -->
+  <div class="panel" id="panel-fill">
+    <div class="ex-header">
+      <div>
+        <div class="ex-score" id="fill-score">0 / 10</div>
+        <div class="ex-score-label">Poprawne odpowiedzi</div>
+      </div>
+      <button class="btn-reset" onclick="initFill()">↺ Zacznij od nowa</button>
+    </div>
+    <div id="fill-container"></div>
+  </div>
+
+  <!-- MATCH -->
+  <div class="panel" id="panel-match">
+    <div class="ex-header">
+      <div>
+        <div class="ex-score" id="match-score">0 / 10</div>
+        <div class="ex-score-label">Dopasowane pary</div>
+      </div>
+      <button class="btn-reset" onclick="initMatch()">↺ Nowe losowanie</button>
+    </div>
+    <div class="match-grid">
+      <div>
+        <div class="match-col-label">Angielski</div>
+        <div class="match-col" id="match-en"></div>
+      </div>
+      <div>
+        <div class="match-col-label">Polski</div>
+        <div class="match-col" id="match-pl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAMMAR -->
+  <div class="panel" id="panel-grammar">
+    <div id="grammar-container"></div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 <span>Legal English for Polish Lawyers</span> · Klaudia's Ultimate Compendium
+</footer>
+
+<script>
+const CAT_COLORS = {
+  'Roles':    '#1a2f6a',
+  'Offer':    '#c8982a',
+  'Practice': '#2d6a4f',
+  'Verbs':    '#185fa5',
+  'Contracts':'#6b3fa0',
+  'Culture':  '#993556',
+  'Meeting':  '#5f5e5a',
+  'Court':    '#7a3b1e',
+  'Corporate':'#0e6b6b',
+};
+const CAT_NAMES = {
+  'Roles':    'Role zawodowe',
+  'Offer':    'Oferta kancelarii',
+  'Practice': 'Dziedziny prawa',
+  'Verbs':    'Kluczowe czasowniki',
+  'Contracts':'Umowy i dokumenty',
+  'Culture':  'Kultura biznesowa',
+  'Meeting':  'Zwroty na meeting',
+  'Court':    'Postępowanie sądowe',
+  'Corporate':'Prawo spółek',
+};
+
+const vocab = [
+  // ROLES
+  {en:'External Legal Counsel',pl:'Zewnętrzny doradca prawny',ctx:'Role discussed for the final presentation.',cat:'Roles'},
+  {en:'point of contact',pl:'osoba do kontaktu',ctx:'I will be your primary point of contact for this matter.',cat:'Roles'},
+  {en:'board members',pl:'członkowie zarządu',ctx:'You must notify the registry of any board change.',cat:'Roles'},
+  {en:'interested parties',pl:'zainteresowane strony',ctx:'We need to identify all parties involved.',cat:'Roles'},
+  {en:'in-house counsel',pl:'prawnik wewnętrzny (etatowy)',ctx:'The in-house counsel reviewed all contracts.',cat:'Roles'},
+  {en:'managing partner',pl:'partner zarządzający',ctx:'The managing partner chairs all strategy meetings.',cat:'Roles'},
+  {en:'associate',pl:'aplikant / młodszy prawnik',ctx:'Our associate will prepare the first draft.',cat:'Roles'},
+  {en:'counterparty',pl:'druga strona (umowy)',ctx:'We must verify the counterparty before signing.',cat:'Roles'},
+  {en:'legal representative',pl:'pełnomocnik prawny',ctx:'Please sign as legal representative of the company.',cat:'Roles'},
+  {en:'sole shareholder',pl:'jedyny udziałowiec',ctx:'She is the sole shareholder of the LLC.',cat:'Roles'},
+  // OFFER
+  {en:'scope of services',pl:'zakres usług',ctx:'Let me outline the scope of services we can provide.',cat:'Offer'},
+  {en:'retainer basis',pl:'stały ryczałt / abonament',ctx:'Many clients work with us on a retainer basis.',cat:'Offer'},
+  {en:'billable hours',pl:'godziny płatne / do rozliczenia',ctx:'Fees are calculated based on billable hours.',cat:'Offer'},
+  {en:'fixed fee',pl:'stała opłata',ctx:'For straightforward filings, we offer a fixed fee.',cat:'Offer'},
+  {en:'turnaround time',pl:'czas realizacji',ctx:'Our standard turnaround time is three days.',cat:'Offer'},
+  {en:'on a case-by-case basis',pl:'rozpatrywane indywidualnie',ctx:'We can work on a case-by-case basis.',cat:'Offer'},
+  {en:'tailored offer',pl:'oferta szyta na miarę',ctx:'We tailor our services to meet your specific needs.',cat:'Offer'},
+  {en:'engagement letter',pl:'list intencyjny / umowa o świadczenie usług',ctx:'Please sign the engagement letter before we proceed.',cat:'Offer'},
+  {en:'fee structure',pl:'struktura wynagrodzenia',ctx:'Let me walk you through our fee structure.',cat:'Offer'},
+  {en:'pro bono',pl:'bezpłatna pomoc prawna',ctx:'We take on some pro bono cases each year.',cat:'Offer'},
+  // PRACTICE AREAS
+  {en:'ongoing legal assistance',pl:'bieżąca obsługa prawna',ctx:'Providing ongoing support for LLCs.',cat:'Practice'},
+  {en:'compliance',pl:'zgodność z przepisami',ctx:'Ensuring compliance with GDPR and personal data protection.',cat:'Practice'},
+  {en:'litigation',pl:'spory sądowe',ctx:'We handle commercial litigation and disputes.',cat:'Practice'},
+  {en:'trademarks & patents',pl:'znaki towarowe i patenty',ctx:'Consulting on IP and trademark registration.',cat:'Practice'},
+  {en:'equity',pl:'kapitał własny',ctx:'Check the balance sheet for equity details.',cat:'Practice'},
+  {en:'cross-border matters',pl:'sprawy transgraniczne',ctx:'Handling affairs between Poland and Spain.',cat:'Practice'},
+  {en:'articles of association',pl:'umowa / statut spółki',ctx:'We need to amend the articles of association.',cat:'Practice'},
+  {en:'intellectual property',pl:'własność intelektualna',ctx:'We specialize in intellectual property disputes.',cat:'Practice'},
+  {en:'due diligence',pl:'analiza due diligence / badanie prawne',ctx:'We will conduct due diligence before the acquisition.',cat:'Practice'},
+  {en:'mergers & acquisitions',pl:'fuzje i przejęcia',ctx:'Our M&A team handled the cross-border deal.',cat:'Practice'},
+  {en:'data protection',pl:'ochrona danych osobowych',ctx:'GDPR requires strict data protection measures.',cat:'Practice'},
+  {en:'employment law',pl:'prawo pracy',ctx:'Employment law disputes are increasingly common.',cat:'Practice'},
+  // VERBS
+  {en:'to advise',pl:'doradzać',ctx:'We advise on corporate restructuring.',cat:'Verbs'},
+  {en:'to amend',pl:'wprowadzać poprawki',ctx:'We agreed to send the draft amendment.',cat:'Verbs'},
+  {en:'to clarify',pl:'wyjaśniać / klarować',ctx:'Could you clarify the last part?',cat:'Verbs'},
+  {en:'to draft',pl:'sporządzać projekt',ctx:'Our team will draft the initial agreement.',cat:'Verbs'},
+  {en:'to handle',pl:'zajmować się / obsługiwać',ctx:'Daily, I handle tax-related issues.',cat:'Verbs'},
+  {en:'to revert',pl:'powrócić z odpowiedzią',ctx:"I'll revert to you once I check the files.",cat:'Verbs'},
+  {en:'to elaborate',pl:'rozwinąć wypowiedź',ctx:'Could you elaborate on that point?',cat:'Verbs'},
+  {en:'to notify',pl:'zawiadomić / zgłosić',ctx:'You must notify the court of the change.',cat:'Verbs'},
+  {en:'to comply with',pl:'przestrzegać / być zgodnym',ctx:'The company must comply with all regulations.',cat:'Verbs'},
+  {en:'to execute',pl:'podpisać / zawrzeć (umowę)',ctx:'Both parties must execute the contract today.',cat:'Verbs'},
+  {en:'to enforce',pl:'egzekwować / wymusić wykonanie',ctx:'We will enforce the penalty clause if necessary.',cat:'Verbs'},
+  {en:'to indemnify',pl:'zabezpieczyć / odszkodować',ctx:'The seller agreed to indemnify the buyer.',cat:'Verbs'},
+  {en:'to terminate',pl:'rozwiązać / wypowiedzieć',ctx:'Either party may terminate with 30 days\' notice.',cat:'Verbs'},
+  {en:'to waive',pl:'zrzec się (prawa)',ctx:'The client decided to waive the right to appeal.',cat:'Verbs'},
+  {en:'to undertake',pl:'zobowiązać się',ctx:'The company undertakes to deliver by Q3.',cat:'Verbs'},
+  {en:'to represent',pl:'reprezentować',ctx:'We will represent you in all court proceedings.',cat:'Verbs'},
+  // CONTRACTS
+  {en:'non-disclosure agreement (NDA)',pl:'umowa o poufności',ctx:'Please sign the NDA before we share any details.',cat:'Contracts'},
+  {en:'memorandum of understanding',pl:'list intencyjny / protokół ustaleń',ctx:'We signed an MOU as a first step.',cat:'Contracts'},
+  {en:'force majeure',pl:'siła wyższa',ctx:'The force majeure clause covers natural disasters.',cat:'Contracts'},
+  {en:'penalty clause',pl:'kara umowna',ctx:'There is a penalty clause for late delivery.',cat:'Contracts'},
+  {en:'indemnification clause',pl:'klauzula odszkodowawcza',ctx:'Check the indemnification clause carefully.',cat:'Contracts'},
+  {en:'binding agreement',pl:'wiążąca umowa',ctx:'This constitutes a legally binding agreement.',cat:'Contracts'},
+  {en:'breach of contract',pl:'naruszenie umowy',ctx:'The supplier is in breach of contract.',cat:'Contracts'},
+  {en:'governing law',pl:'prawo właściwe / prawo rządzące',ctx:'The governing law shall be Polish law.',cat:'Contracts'},
+  {en:'jurisdiction',pl:'właściwość sądu / jurysdykcja',ctx:'The courts of Warsaw have exclusive jurisdiction.',cat:'Contracts'},
+  {en:'counterpart',pl:'egzemplarz (umowy)',ctx:'The agreement was signed in two counterparts.',cat:'Contracts'},
+  {en:'recitals',pl:'preambuła / postanowienia wstępne',ctx:'The recitals explain the background of the deal.',cat:'Contracts'},
+  {en:'warranty',pl:'gwarancja / zapewnienie',ctx:'The seller gives a warranty of title.',cat:'Contracts'},
+  // COURT
+  {en:'plaintiff',pl:'powód',ctx:'The plaintiff filed a claim for damages.',cat:'Court'},
+  {en:'defendant',pl:'pozwany',ctx:'The defendant denied all allegations.',cat:'Court'},
+  {en:'claimant',pl:'wnioskodawca / powód (UK)',ctx:'The claimant seeks €200,000 in damages.',cat:'Court'},
+  {en:'statement of claim',pl:'pozew / pismo procesowe powoda',ctx:'We filed the statement of claim yesterday.',cat:'Court'},
+  {en:'injunction',pl:'nakaz sądowy / postanowienie o zabezpieczeniu',ctx:'We applied for an interim injunction.',cat:'Court'},
+  {en:'arbitration',pl:'arbitraż',ctx:'The dispute was referred to arbitration.',cat:'Court'},
+  {en:'mediation',pl:'mediacja',ctx:'We recommend mediation before going to court.',cat:'Court'},
+  {en:'precedent',pl:'precedens',ctx:'This ruling sets an important precedent.',cat:'Court'},
+  {en:'appeal',pl:'odwołanie / apelacja',ctx:'We intend to file an appeal within 14 days.',cat:'Court'},
+  {en:'statute of limitations',pl:'termin przedawnienia',ctx:'Check whether the statute of limitations has expired.',cat:'Court'},
+  // CORPORATE
+  {en:'limited liability company (LLC)',pl:'spółka z o.o.',ctx:'They set up an LLC to limit personal liability.',cat:'Corporate'},
+  {en:'share capital',pl:'kapitał zakładowy',ctx:'The share capital must be declared in the articles.',cat:'Corporate'},
+  {en:'majority shareholder',pl:'większościowy udziałowiec',ctx:'The majority shareholder has veto rights.',cat:'Corporate'},
+  {en:'registered office',pl:'siedziba spółki',ctx:'The registered office is in Warsaw.',cat:'Corporate'},
+  {en:'incorporation',pl:'rejestracja spółki / założenie',ctx:'We assist with company incorporation.',cat:'Corporate'},
+  {en:'liquidation',pl:'likwidacja spółki',ctx:'The company entered voluntary liquidation.',cat:'Corporate'},
+  {en:'proxy',pl:'pełnomocnictwo / pełnomocnik',ctx:'She attended the meeting by proxy.',cat:'Corporate'},
+  {en:'resolution',pl:'uchwała',ctx:'The board passed a resolution to increase capital.',cat:'Corporate'},
+  {en:'dividend',pl:'dywidenda',ctx:'Dividends will be distributed in Q2.',cat:'Corporate'},
+  {en:'statutory audit',pl:'badanie biegłego rewidenta',ctx:'A statutory audit is required for large companies.',cat:'Corporate'},
+  // CULTURE
+  {en:'business chemistry',pl:'chemia biznesowa / relacja',ctx:'Chemistry is very important for Spanish clients.',cat:'Culture'},
+  {en:'first-name basis',pl:'być na Ty',ctx:'We prefer being on a first-name basis.',cat:'Culture'},
+  {en:'language barrier',pl:'bariera językowa',ctx:"Don't let the language barrier stop progress.",cat:'Culture'},
+  {en:'hospitable',pl:'gościnny',ctx:'Polish people are known for being hospitable.',cat:'Culture'},
+  {en:'small talk',pl:'luźna rozmowa / pogawędka',ctx:'A few minutes of small talk builds rapport.',cat:'Culture'},
+  {en:'to build rapport',pl:'budować relację',ctx:'We always try to build rapport with new clients.',cat:'Culture'},
+  {en:'business etiquette',pl:'etykieta biznesowa',ctx:'Spanish business etiquette values personal contact.',cat:'Culture'},
+  // MEETING
+  {en:'Bear with me.',pl:'Proszę o cierpliwość.',ctx:'Bear with me while I fix the screen share.',cat:'Meeting'},
+  {en:"I didn't quite catch that.",pl:'Nie do końca wyłapałam.',ctx:"Sorry, I didn't quite catch that last sentence.",cat:'Meeting'},
+  {en:'It falls slightly outside our agenda.',pl:'To wykracza poza dzisiejszy plan.',ctx:'Use to politely refocus the meeting.',cat:'Meeting'},
+  {en:'Let me think about it for a moment.',pl:'Daj mi chwilę na zastanowienie.',ctx:'Professional filler to buy time.',cat:'Meeting'},
+  {en:'We look forward to working with you.',pl:'Cieszymy się na współpracę.',ctx:"Always remember the -ing form after 'look forward to'!",cat:'Meeting'},
+  {en:'Shall we move on to the next point?',pl:'Czy możemy przejść do następnego punktu?',ctx:'Useful for keeping the meeting on track.',cat:'Meeting'},
+  {en:'To summarize what we have discussed...',pl:'Podsumowując to, co omówiliśmy...',ctx:'Use at the end of a meeting section.',cat:'Meeting'},
+  {en:'Could you repeat that, please?',pl:'Czy mógłby Pan/Pani to powtórzyć?',ctx:'Polite way to ask for repetition.',cat:'Meeting'},
+  {en:'I will follow up by email.',pl:'Wyślę podsumowanie e-mailem.',ctx:"Standard closing phrase after a meeting.",cat:'Meeting'},
+  {en:'We are on the same page.',pl:'Rozumiemy się / jesteśmy zgodni.',ctx:'Confirms mutual understanding.',cat:'Meeting'},
+];
+
+function renderCards(data) {
+  const container = document.getElementById('dict-container');
+  const cats = [...new Set(data.map(w => w.cat))];
+  container.innerHTML = '';
+  if (!data.length) {
+    container.innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><p>Brak wyników dla tego zapytania.</p></div>';
+    return;
+  }
+  cats.forEach(cat => {
+    const items = data.filter(w => w.cat === cat);
+    if (!items.length) return;
+    const label = document.createElement('div');
+    label.className = 'sec-label';
+    label.textContent = CAT_NAMES[cat] || cat;
+    container.appendChild(label);
+    const grid = document.createElement('div');
+    grid.className = 'card-grid';
+    items.forEach(w => {
+      const card = document.createElement('div');
+      card.className = 'word-card';
+      card.style.setProperty('--cat-color', CAT_COLORS[w.cat] || '#c8982a');
+      card.innerHTML = `
+        <span class="card-cat">${CAT_NAMES[w.cat] || w.cat}</span>
+        <div class="card-en">${w.en}</div>
+        <div class="card-pl">${w.pl}</div>
+        <div class="card-ctx">${w.ctx}</div>
+        <div class="card-hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          kliknij, żeby zobaczyć
+        </div>`;
+      card.onclick = () => card.classList.toggle('flipped');
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+}
+
+function filterCards(q) {
+  const ql = q.toLowerCase();
+  renderCards(q ? vocab.filter(w => w.en.toLowerCase().includes(ql) || w.pl.toLowerCase().includes(ql)) : vocab);
+}
+
+function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+
+/* ── FILL ── */
+const fillQsRaw = [
+  {q:'Fees are calculated based on {b}.',ans:'billable hours',opts:['fixed fee','billable hours','retainer basis','turnaround time'],hint:'Czas pracy rozliczany klientowi.'},
+  {q:'We need to {b} the articles of association.',ans:'amend',opts:['draft','amend','notify','handle'],hint:'Wprowadzić poprawki do dokumentu.'},
+  {q:'I will be your primary {b} for this matter.',ans:'point of contact',opts:['board member','point of contact','litigation','equity'],hint:'Osoba odpowiedzialna za kontakt.'},
+  {q:'The company must {b} all regulations.',ans:'comply with',opts:['revert to','elaborate on','comply with','advise on'],hint:'Przestrzegać / być zgodnym z przepisami.'},
+  {q:'Our standard {b} is three business days.',ans:'turnaround time',opts:['fixed fee','scope of services','turnaround time','retainer basis'],hint:'Czas realizacji zlecenia.'},
+  {q:'Could you {b} on that last point?',ans:'elaborate',opts:['clarify','elaborate','notify','draft'],hint:'Rozwinąć temat, powiedzieć więcej.'},
+  {q:'We handle commercial {b} and disputes.',ans:'litigation',opts:['compliance','equity','litigation','cross-border matters'],hint:'Spory sądowe.'},
+  {q:'We look forward to {b} the signed agreement.',ans:'receiving',opts:['receive','to receive','receiving','received'],hint:"Po 'look forward to' zawsze -ing!"},
+  {q:'Many clients work with us on a {b}.',ans:'retainer basis',opts:['case-by-case basis','retainer basis','fixed fee','billable hours'],hint:'Stały abonament / ryczałt.'},
+  {q:'{b} while I fix the screen share.',ans:'Bear with me',opts:['Sorry for that','Bear with me','Let me think','I didn\'t catch that'],hint:'Prośba o cierpliwość podczas problemu tech.'},
+  {q:'Please sign the {b} before we share any details.',ans:'non-disclosure agreement',opts:['warranty','non-disclosure agreement','memorandum of understanding','penalty clause'],hint:'Umowa o poufności — NDA.'},
+  {q:'The {b} clause covers natural disasters.',ans:'force majeure',opts:['force majeure','governing law','indemnification','jurisdiction'],hint:'Siła wyższa — zdarzenia niezależne od stron.'},
+  {q:'The {b} filed a claim for €200,000 in damages.',ans:'plaintiff',opts:['defendant','counterparty','plaintiff','claimant'],hint:'Powód — strona wnosząca pozew.'},
+  {q:'We will conduct {b} before the acquisition.',ans:'due diligence',opts:['arbitration','due diligence','mediation','incorporation'],hint:'Badanie prawne i finansowe przed transakcją.'},
+  {q:'The courts of Warsaw have exclusive {b}.',ans:'jurisdiction',opts:['precedent','statute of limitations','jurisdiction','appeal'],hint:'Właściwość sądu / jurysdykcja.'},
+  {q:'Either party may {b} with 30 days\' notice.',ans:'terminate',opts:['waive','execute','indemnify','terminate'],hint:'Rozwiązać / wypowiedzieć umowę.'},
+  {q:'The board passed a {b} to increase capital.',ans:'resolution',opts:['dividend','proxy','resolution','liquidation'],hint:'Uchwała organów spółki.'},
+  {q:'She attended the meeting by {b}.',ans:'proxy',opts:['warrant','proxy','resolution','counterpart'],hint:'Pełnomocnictwo / pełnomocnik.'},
+  {q:'We always try to {b} with new clients.',ans:'build rapport',opts:['build rapport','comply with','waive','elaborate'],hint:'Budować relację, nawiązać kontakt.'},
+  {q:'The supplier is in {b} of contract.',ans:'breach',opts:['breach','warranty','recitals','jurisdiction'],hint:'Naruszenie umowy.'},
+];
+
+let fillState = [];
+function initFill() {
+  fillState = shuffle(fillQsRaw).map(q => ({
+    ...q,
+    opts: shuffle(q.opts),
+    answered: false, correct: null, chosen: null
+  }));
+  document.getElementById('fill-score').textContent = `0 / ${fillState.length}`;
+  renderFill();
+}
+function renderFill() {
+  const correct = fillState.filter(q => q.correct).length;
+  document.getElementById('fill-score').textContent = `${correct} / ${fillState.length}`;
+  const c = document.getElementById('fill-container');
+  c.innerHTML = '';
+  fillState.forEach((q, i) => {
+    const filledText = q.q.replace('{b}', `<span class="blank">${q.answered ? (q.correct ? q.ans : '✗') : '___'}</span>`);
+    const card = document.createElement('div');
+    card.className = `q-card${q.answered ? (q.correct ? ' q-correct' : ' q-wrong') : ''}`;
+    card.innerHTML = `
+      <div class="q-num">Zadanie ${i+1} / ${fillState.length}</div>
+      <div class="q-text">${filledText}</div>
+      <div class="opts" id="opts-${i}"></div>
+      <div id="fb-${i}"></div>`;
+    q.opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      if (q.answered) {
+        btn.disabled = true;
+        if (opt === q.ans) btn.classList.add('correct');
+        else if (opt === q.chosen) btn.classList.add('wrong');
+      }
+      btn.onclick = () => {
+        if (q.answered) return;
+        q.answered = true; q.chosen = opt; q.correct = opt === q.ans;
+        renderFill();
+      };
+      card.querySelector(`#opts-${i}`).appendChild(btn);
+    });
+    if (q.answered) {
+      const fb = card.querySelector(`#fb-${i}`);
+      fb.className = `feedback ${q.correct ? 'ok' : 'err'}`;
+      fb.textContent = q.correct ? `Dobrze! ${q.hint}` : `Prawidłowa odpowiedź: "${q.ans}" — ${q.hint}`;
+    }
+    c.appendChild(card);
+  });
+}
+
+/* ── MATCH ── */
+const matchPairsAll = [
+  {en:'scope of services',pl:'zakres usług'},
+  {en:'to draft',pl:'sporządzać projekt'},
+  {en:'litigation',pl:'spory sądowe'},
+  {en:'compliance',pl:'zgodność z przepisami'},
+  {en:'board members',pl:'członkowie zarządu'},
+  {en:'to elaborate',pl:'rozwinąć wypowiedź'},
+  {en:'turnaround time',pl:'czas realizacji'},
+  {en:'articles of association',pl:'umowa / statut spółki'},
+  {en:'breach of contract',pl:'naruszenie umowy'},
+  {en:'force majeure',pl:'siła wyższa'},
+  {en:'plaintiff',pl:'powód'},
+  {en:'due diligence',pl:'badanie prawne'},
+  {en:'jurisdiction',pl:'właściwość sądu'},
+  {en:'to terminate',pl:'rozwiązać umowę'},
+  {en:'resolution',pl:'uchwała'},
+  {en:'warranty',pl:'gwarancja / zapewnienie'},
+  {en:'appeal',pl:'apelacja / odwołanie'},
+  {en:'arbitration',pl:'arbitraż'},
+  {en:'dividend',pl:'dywidenda'},
+  {en:'proxy',pl:'pełnomocnik / pełnomocnictwo'},
+];
+let matchPairs = [];
+let matchState = {selEn: null, selPl: null, matched: [], wrongPair: null};
+let mShufEn = [], mShufPl = [];
+function initMatch() {
+  matchPairs = shuffle(matchPairsAll).slice(0, 10);
+  matchState = {selEn: null, selPl: null, matched: [], wrongPair: null};
+  mShufEn = shuffle(matchPairs);
+  mShufPl = shuffle(matchPairs);
+  document.getElementById('match-score').textContent = `0 / ${matchPairs.length}`;
+  renderMatch();
+}
+function renderMatch() {
+  document.getElementById('match-score').textContent = `${matchState.matched.length} / ${matchPairs.length}`;
+  const enCol = document.getElementById('match-en');
+  const plCol = document.getElementById('match-pl');
+  enCol.innerHTML = ''; plCol.innerHTML = '';
+  mShufEn.forEach(pair => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = pair.en;
+    const isMatched = matchState.matched.includes(pair.en);
+    if (isMatched) el.classList.add('matched');
+    else if (matchState.wrongPair && matchState.wrongPair.en === pair.en) el.classList.add('wrong-m');
+    else if (matchState.selEn === pair.en) el.classList.add('selected');
+    el.onclick = () => {
+      if (isMatched) return;
+      matchState.selEn = pair.en; matchState.wrongPair = null;
+      checkMatch(); renderMatch();
+    };
+    enCol.appendChild(el);
+  });
+  mShufPl.forEach(pair => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = pair.pl;
+    const isMatched = matchState.matched.includes(pair.en);
+    if (isMatched) el.classList.add('matched');
+    else if (matchState.wrongPair && matchState.wrongPair.pl === pair.pl) el.classList.add('wrong-m');
+    else if (matchState.selPl === pair.pl) el.classList.add('selected');
+    el.onclick = () => {
+      if (isMatched) return;
+      matchState.selPl = pair.pl; matchState.wrongPair = null;
+      checkMatch(); renderMatch();
+    };
+    plCol.appendChild(el);
+  });
+}
+function checkMatch() {
+  if (!matchState.selEn || !matchState.selPl) return;
+  const pair = matchPairs.find(p => p.en === matchState.selEn);
+  if (pair && pair.pl === matchState.selPl) {
+    matchState.matched.push(matchState.selEn);
+    matchState.selEn = null; matchState.selPl = null;
+  } else {
+    matchState.wrongPair = {en: matchState.selEn, pl: matchState.selPl};
+    setTimeout(() => { matchState.wrongPair = null; matchState.selEn = null; matchState.selPl = null; renderMatch(); }, 700);
+  }
+}
+
+/* ── GRAMMAR ── */
+const grammarRules = [
+  {rule:'"Look forward to" + -ing',ex:'We look forward to <strong>receiving</strong> the signed agreement. (NIE: to receive)',tip:'"To" tutaj to przyimek, nie bezokolicznik — po przyimku zawsze forma -ing.'},
+  {rule:'"Could" zamiast "Can" — grzeczność w biznesie',ex:'<strong>Could</strong> you clarify the turnaround time? (zamiast: Can you...)',tip:'"Could" brzmi profesjonalnie i uprzejmie — idealnie przy kontakcie z klientem lub zarządem.'},
+  {rule:'Silna pewność: "I am convinced that..."',ex:'I am <strong>convinced</strong> that this solution meets your requirements.',tip:'Silniejsze niż "I think" — podkreśla autorytet i ekspertyzę prawnika.'},
+  {rule:'"Revert" w znaczeniu biznesowym',ex:"I'll <strong>revert to you</strong> once I check the files.",tip:'W British English "revert to someone" = odpowiedzieć / wrócić z odpowiedzią. Uwaga — nie znaczy "cofnąć"!'},
+  {rule:'"Comply" zawsze z "with"',ex:'The company <strong>must comply with</strong> all applicable regulations.',tip:'"Comply" zawsze wymaga przyimka "with" — nigdy samo "comply regulations".'},
+  {rule:'"Draft" — czasownik i rzeczownik',ex:'Please <strong>draft</strong> the agreement. / Send me the <strong>draft</strong>.',tip:'Jako czasownik: sporządzić projekt. Jako rzeczownik: wersja robocza dokumentu.'},
+];
+function renderGrammar() {
+  const c = document.getElementById('grammar-container');
+  c.innerHTML = `<p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">Kluczowe zasady gramatyczne i pułapki językowe z kursu. Zapisz je — wracają na egzaminach i w pracy!</p>`;
+  grammarRules.forEach((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'grammar-card';
+    el.innerHTML = `
+      <div class="grammar-n">${i+1}</div>
+      <div>
+        <div class="grammar-rule">${r.rule}</div>
+        <div class="grammar-ex">${r.ex}</div>
+        <div class="grammar-tip">${r.tip}</div>
+      </div>`;
+    c.appendChild(el);
+  });
+}
+
+function switchPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${id}`).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['dict','fill','match','grammar'][i] === id);
+  });
+}
+
+renderCards(vocab);
+initFill();
+initMatch();
+renderGrammar();
+</script>
+</body>
+</html>
